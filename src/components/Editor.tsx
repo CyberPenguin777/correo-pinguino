@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion } from "motion/react";
 export default function Editor() {
   const [para, setPara] = useState(""),
@@ -11,6 +11,9 @@ export default function Editor() {
     [copy, setCopy] = useState("");
   const section = useRef<HTMLElement>(null);
   const output = useRef<HTMLInputElement>(null);
+  const copyTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(copyTimer.current), [link]);
+
   function focusSection() {
     requestAnimationFrame(() => {
       section.current?.focus({ preventScroll: true });
@@ -61,8 +64,11 @@ export default function Editor() {
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(link);
+      window.clearTimeout(copyTimer.current);
       setCopy("Enlace copiado.");
+      copyTimer.current = window.setTimeout(() => setCopy(""), 2000);
     } catch {
+      window.clearTimeout(copyTimer.current);
       output.current?.select();
       setCopy("Selecciona y copia el enlace.");
     }
@@ -99,7 +105,7 @@ export default function Editor() {
                 Ver carta
               </a>
             </div>
-            <p role="status">{copy}</p>
+            <p role="status" className="min-h-[1.5em]">{copy}</p>
             <button
               className="secondary"
               onClick={() => {
