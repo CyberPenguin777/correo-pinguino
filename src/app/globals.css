@@ -1,0 +1,389 @@
+@import "tailwindcss";
+@source "../components";
+:root {
+  --mint: #adedc7;
+  --ink: #202832;
+  --gold: #edbb68;
+  font-family: "Nunito Variable", sans-serif;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid #276a55;
+  outline-offset: 5px;
+}
+.site section,
+.gate {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 100px 9%;
+  gap: 6%;
+  overflow: clip;
+}
+.site .hero,
+.site .sent {
+  background: var(--mint) url("/img/hielo.svg") center bottom/100% 100%
+    no-repeat;
+}
+.site header,
+.site footer {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.site header {
+  top: 5%;
+  z-index: 2;
+}
+.site footer {
+  bottom: 3%;
+  justify-content: center;
+  font-size: 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -0.05em;
+}
+.site h1,
+.site h2,
+.gate h1 {
+  font-weight: 840;
+  letter-spacing: -0.053em;
+  line-height: 1.04;
+}
+.site h1 {
+  font-size: clamp(48px, 5.65vw, 100px);
+}
+.site h2,
+.gate h1 {
+  font-size: clamp(34px, 4.25vw, 72px);
+}
+.intro,
+.result {
+  position: relative;
+  z-index: 1;
+  width: 52%;
+  margin-bottom: 6vw;
+  overflow-wrap: anywhere;
+}
+.intro p,
+.result p {
+  font-size: clamp(18px, 1.45vw, 25px);
+  max-width: 22em;
+  margin: 1.5em 0;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--gold);
+  border: 1.5px solid var(--ink);
+  border-radius: 100px;
+  padding: 14px 26px;
+  box-shadow: 0 3px var(--ink);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.action:hover {
+  filter: brightness(1.04);
+}
+.action:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px var(--ink);
+}
+.action span {
+  font-size: 26px;
+  line-height: 1;
+}
+.snow {
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.mascot {
+  width: min(39vw, 68svh);
+  aspect-ratio: 1;
+  position: absolute;
+  right: 7%;
+  bottom: 16%;
+  pointer-events: none;
+}
+.mascot img,
+.mascot canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+.mascot:before {
+  content: "";
+  width: 65%;
+  height: 6%;
+  position: absolute;
+  bottom: 1%;
+  left: 17.5%;
+  background: #4a968a40;
+  border-radius: 50%;
+  filter: blur(6px);
+}
+.rendered img {
+  visibility: hidden;
+}
+.mascot .sent-letter {
+  height: auto;
+  width: 42%;
+  bottom: 5%;
+  left: 17%;
+  transform: rotate(-9deg);
+}
+.site .compose {
+  scroll-margin-top: 0;
+  padding-block: 65px;
+  background: #f5faf7;
+  outline: none;
+}
+.compose form,
+.stage {
+  width: 47%;
+  min-width: 0;
+}
+.names,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.names label {
+  flex: 1;
+  min-width: 0;
+}
+label,
+details {
+  display: block;
+  margin-top: 18px;
+  font-weight: 700;
+}
+input:not([type="checkbox"]),
+textarea,
+select {
+  display: block;
+  padding: 12px 15px;
+  border: 1px solid #718781;
+  border-radius: 12px;
+  width: 100%;
+  min-width: 0;
+  background: white;
+  margin-top: 6px;
+  font-weight: 500;
+}
+textarea {
+  resize: vertical;
+}
+input[type="checkbox"] {
+  accent-color: var(--ink);
+}
+form .action,
+.actions {
+  margin-top: 22px;
+}
+form small {
+  display: block;
+  margin-top: 20px;
+}
+[role="alert"] {
+  color: #8a2739;
+}
+.actions a,
+.secondary,
+.gate a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: clamp(400px, 43vw, 680px);
+  padding: 8% 5%;
+  background: var(--mint);
+  border-radius: 50px;
+  corner-shape: squircle;
+}
+.paper {
+  background: #fffef8;
+  width: 100%;
+  padding: 10%;
+  font-weight: 510;
+  font-size: clamp(16px, 1.4vw, 23px);
+  border-radius: 40px;
+  corner-shape: squircle;
+  box-shadow: 0 14px 32px #23524625;
+  overflow-wrap: anywhere;
+  max-height: 70vh;
+  overflow: auto;
+}
+.paper img {
+  float: right;
+  width: 22%;
+  margin: 0 0 22px 16px;
+  background: #d8f6e8;
+  border: 4px dotted #fffef8;
+}
+.paper h3 {
+  font-size: 1.35em;
+  font-weight: 760;
+  padding-top: 5%;
+}
+.paper p {
+  clear: both;
+  white-space: pre-wrap;
+  margin-top: 1.4em;
+}
+.gate {
+  background: var(--mint);
+  justify-content: center;
+}
+.gate .panel:not(:has(.received)) {
+  background: white;
+  border-radius: 30px;
+  max-width: 540px;
+  padding: 36px;
+}
+.gate h1 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+.gate:has(.received) {
+  display: block;
+  padding: 0;
+}
+.received article,
+.received h1,
+.received .from {
+  overflow-wrap: anywhere;
+}
+.received article {
+  max-height: calc(100svh - 210px);
+  overflow: auto;
+}
+.received #closed {
+  max-width: 90vw;
+}
+.received .env {
+  display: block;
+}
+.received .seal img {
+  margin: auto;
+}
+@media (max-width: 750px) {
+  .site section {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 110px 7% 0;
+  }
+  .site .hero,
+  .site .sent {
+    background-size: 100% 48%;
+    justify-content: center;
+  }
+  .site header {
+    top: 28px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand img {
+    width: 32px;
+  }
+  .site header a img {
+    width: 26px;
+  }
+  .intro,
+  .result {
+    width: 100%;
+    margin: 0;
+  }
+  .intro p,
+  .result p {
+    margin: 18px 0 22px;
+    font-size: 17px;
+  }
+  .site h1 {
+    font-size: clamp(39px, 11vw, 62px);
+  }
+  .site h2 {
+    font-size: 38px;
+  }
+  .mascot {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    align-self: center;
+    width: min(68vw, 36svh);
+    margin: 25px auto 72px;
+  }
+  .site .compose {
+    scroll-margin-top: 0;
+    gap: 42px;
+    padding-block: 50px;
+  }
+  .compose form,
+  .stage {
+    width: 100%;
+  }
+  .names {
+    gap: 12px;
+  }
+  .stage {
+    padding: 12% 8%;
+    min-height: 320px;
+  }
+  .action {
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+  .site .sent {
+    padding-top: 54px;
+  }
+  .paper {
+    border-radius: 25px;
+  }
+}
+.site #crear:focus {
+  outline: none;
+}
+@media (min-width: 751px) and (max-height: 760px) {
+  .site .sent .result {
+    margin-bottom: 0;
+  }
+  .site .sent {
+    padding-block: 60px 125px;
+  }
+  .site .hero {
+    padding-block: 100px 118px;
+  }
+}

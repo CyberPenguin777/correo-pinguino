@@ -1,0 +1,339 @@
+@scope (.received) {
+  * {
+    box-sizing: border-box;
+  }
+  :scope {
+    min-height: 100svh;
+    isolation: isolate;
+    background: #112e46;
+    color: #fff;
+    font:
+      500 18px "Nunito Variable",
+      sans-serif;
+  }
+  header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: clamp(18px, 4vh, 42px) 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 850;
+    letter-spacing: -0.04em;
+    font-size: 21px;
+  }
+  .brand svg {
+    width: 39px;
+    color: #202832;
+  }
+  button {
+    cursor: pointer;
+    background: none;
+    color: inherit;
+    border: 0;
+    font: inherit;
+    padding: 0;
+  }
+  button:focus-visible {
+    outline: 3px solid #edbb68;
+    outline-offset: 7px;
+  }
+  #music {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border: 1px solid #ffffff68;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  #music svg {
+    width: 21px;
+  }
+  #music[aria-pressed="true"] .off,
+  #music[aria-pressed="false"] .on,
+  [hidden] {
+    display: none !important;
+  }
+  main {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: 100px 0 65px;
+    text-align: center;
+  }
+  .view {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 52%;
+    filter: brightness(0.87);
+    z-index: -2;
+  }
+  canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+  h1 {
+    font-size: clamp(36px, 5vw, 70px);
+    letter-spacing: -0.05em;
+    line-height: 1.08;
+    margin: 0;
+    font-weight: 800;
+  }
+  .from {
+    margin: 8px 0 0;
+    font-size: clamp(18px, 2vw, 24px);
+  }
+  #open {
+    display: block;
+    margin: auto;
+  }
+  .env {
+    position: relative;
+    display: block;
+    width: min(78vw, 54vh, 490px);
+    aspect-ratio: 1.52;
+    margin: clamp(22px, 4vh, 44px) auto;
+    filter: drop-shadow(0 18px 18px #05172c55);
+  }
+  .env svg {
+    width: 100%;
+    height: 100%;
+  }
+  .seal {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%) rotate(-6deg);
+    width: 26%;
+    aspect-ratio: 1;
+    background: #fffaf0;
+    border-radius: 50%;
+    border: 5px solid #edbb68;
+    box-shadow: 0 4px 5px #4f0d2144;
+    display: grid;
+    place-items: center;
+  }
+  .seal img {
+    width: 85%;
+  }
+  .hint {
+    font-size: 18px;
+    font-weight: 750;
+    display: inline-block;
+    color: #fff;
+    background: #112e46;
+    padding: 7px 16px;
+    border-radius: 30px;
+  }
+  article {
+    position: relative;
+    background: #fffaf0;
+    color: #202832;
+    width: min(89vw, 616px);
+    padding: clamp(34px, 6vh, 65px) clamp(28px, 5vw, 68px);
+    border-radius: 46px;
+    corner-shape: squircle;
+    text-align: left;
+    overflow: hidden;
+    box-shadow: 0 16px 48px #06172944;
+    isolation: isolate;
+  }
+  article:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(/img/papel.jpg) center/380px;
+    opacity: 0.054;
+    z-index: -1;
+  }
+  article h2 {
+    font-size: clamp(26px, 3vw, 37px);
+    margin: 25px 0 20px;
+    letter-spacing: -0.04em;
+  }
+  article p {
+    font-size: clamp(18px, 1.65vw, 23px);
+    line-height: 1.58;
+    margin: 0 0 1.1em;
+  }
+  article p:last-child {
+    margin: 0;
+  }
+  .stamp {
+    width: 17%;
+    position: absolute;
+    right: 8%;
+    top: 8%;
+    background: #adedc7;
+    border: 4px dotted #fffaf0;
+    transform: rotate(7deg);
+  }
+  #close {
+    margin-top: 20px;
+  }
+  .signed {
+    font-size: 1.25em;
+    font-weight: 800;
+  }
+  @media (max-width: 600px) {
+    .brand {
+      font-size: 17px;
+      gap: 6px;
+    }
+    .brand svg {
+      width: 31px;
+    }
+    #music {
+      font-size: 14px;
+      padding: 8px 11px;
+      gap: 5px;
+    }
+    .env {
+      margin: 38px auto;
+    }
+    .seal {
+      border-width: 3px;
+    }
+    article h2 {
+      margin-top: 40px;
+    }
+    .stamp {
+      top: 5%;
+    }
+    .hint {
+      font-size: 16px;
+    }
+  }
+  .sleigh {
+    position: absolute;
+    width: 33%;
+    right: 7%;
+    bottom: 7%;
+  }
+  #music {
+    background: #112e46;
+  }
+  #closed h1,
+  .from,
+  .brand {
+    text-shadow: 0 2px 6px #061729;
+  }
+  @media (max-aspect-ratio: 4/5) {
+    .view {
+      object-position: 41% 50%;
+    }
+    .sleigh {
+      width: 40%;
+    }
+  }
+  main {
+    overflow: clip;
+  }
+  main > div {
+    grid-area: 1/1;
+  }
+  .env {
+    perspective: 1300px;
+  }
+  .env svg,
+  .wing {
+    position: absolute;
+    inset: 0;
+  }
+  .wing {
+    background: #b93b47;
+    border-radius: 4%;
+  }
+  .left {
+    clip-path: polygon(0 0, 53% 50%, 0 100%);
+    transform-origin: left;
+  }
+  .right {
+    clip-path: polygon(100% 0, 47% 50%, 100% 100%);
+    transform-origin: right;
+  }
+  .lid {
+    transform-origin: top;
+  }
+  #opened {
+    position: relative;
+    z-index: 1;
+  }
+  article {
+    display: flow-root;
+  }
+  .stamp {
+    position: static;
+    float: right;
+    width: 21%;
+    margin: 0 0 24px 24px;
+  }
+  article h2 {
+    margin: 20px 0 24px;
+  }
+  article p {
+    clear: both;
+  }
+  @media (max-width: 600px) {
+    .stamp {
+      width: 22%;
+      margin: 0 0 18px 14px;
+    }
+    article h2 {
+      margin: 14px 0 20px;
+    }
+  }
+  article {
+    padding-bottom: clamp(38px, 6vh, 60px);
+  }
+  article picture {
+    display: block;
+    float: right;
+    width: 33%;
+    margin: 18px 0 0 24px;
+  }
+  article .sleigh {
+    display: block;
+    position: static;
+    width: 100%;
+  }
+  article p:last-child {
+    clear: none;
+    margin: 0;
+  }
+  @media (max-width: 600px) {
+    article picture {
+      width: 41%;
+      margin: 24px 0 0 16px;
+    }
+    article {
+      padding-bottom: 36px;
+    }
+  }
+}
+.received .snow {
+  position: fixed;
+}
+.received article {
+  overflow: auto;
+}
+.received img.stamp {
+  box-sizing: border-box;
+}
+.received .brand img {
+  width: 37px;
+}
