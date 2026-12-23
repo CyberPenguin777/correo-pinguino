@@ -6,7 +6,12 @@ import { promisify } from "node:util";
 import { schema } from "./cartas";
 import type { z } from "zod";
 type Input = z.infer<typeof schema>;
-type Row = Input & { id: string };
+type Row = Input & { id: string; creada: string };
+function expires(row: Row) {
+  return new Date(
+    Date.parse(row.apertura ?? row.creada) + 168 * 3600000,
+  ).toISOString();
+}
 const derive = promisify(scrypt);
 async function hash(password: string, salt = randomBytes(16).toString("hex")) {
   const key = (await derive(password, salt, 64)) as Buffer;
@@ -27,6 +32,7 @@ export async function save(input: Input) {
     id = randomUUID();
   const row = {
     ...input,
+    creada: new Date().toISOString(),
     id,
     clave: input.clave ? await hash(input.clave) : null,
   };
@@ -40,7 +46,7 @@ export async function save(input: Input) {
       mode: 0o600,
     });
   }
-  return id;
+  return { id, expiresAt: expires(row) };
 }
 async function load(id: string): Promise<Row | null> {
   if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id)) return null;
@@ -64,6 +70,8 @@ async function load(id: string): Promise<Row | null> {
 export async function access(id: string, password?: string) {
   const row = await load(id);
   if (!row) return null;
+  if (!row.creada || Date.parse(expires(row)) <= Date.now())
+    return { state: "expired" } as const;
   if (row.apertura && Date.parse(row.apertura) > Date.now())
     return { state: "wait", date: row.apertura } as const;
   if (row.clave) {

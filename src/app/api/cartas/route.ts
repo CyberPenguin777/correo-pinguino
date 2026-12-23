@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   if (result.data.apertura && Date.parse(result.data.apertura) <= Date.now())
     return error("Elige una fecha futura.", 400);
   try {
-    return Response.json({ id: await save(result.data) }, { status: 201 });
+    return Response.json(await save(result.data), { status: 201 });
   } catch {
     return error(
       "No pudimos guardar la carta. Inténtalo de nuevo en unos minutos.",

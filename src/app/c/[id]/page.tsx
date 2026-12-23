@@ -34,6 +34,26 @@ export default async function Page({
             </p>
             <a href={"/c/" + id}>Volver a comprobar</a>
           </>
+        ) : result?.state === "expired" ||
+          (result === null &&
+            /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id)) ? (
+          <>
+            <img
+              src="/img/navidad.webp"
+              alt=""
+              width="116"
+              className="mx-auto mb-4"
+            />
+            <h1>
+              {result
+                ? "Esta carta ha caducado"
+                : "Esta carta ya no está disponible"}
+            </h1>
+            <p>
+              Las cartas se eliminan siete días después de su entrega. Si
+              recibiste el enlace hace poco, comprueba que esté completo.
+            </p>
+          </>
         ) : result === null ? (
           <>
             <h1>No encontramos esta carta</h1>

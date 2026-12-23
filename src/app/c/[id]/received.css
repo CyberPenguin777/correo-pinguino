@@ -337,3 +337,26 @@
 .received .brand img {
   width: 37px;
 }
+.received .letter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.received .letter-actions #close {
+  margin: 0;
+  text-decoration: underline;
+}
+.received .letter-actions button:first-child {
+  background: #edbb68;
+  color: #202832;
+  font-weight: 800;
+}
+@media (max-width: 420px) {
+  .received .letter-actions button.hint {
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+}

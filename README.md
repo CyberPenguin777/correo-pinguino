@@ -19,7 +19,7 @@ La aplicación requiere un servidor. En producción, si faltan las variables, el
 
 ## Privacidad
 
-Cada enlace contiene un identificador aleatorio. Sin contraseña puede leerlo cualquier persona que lo tenga. Si eliges una fecha, el servidor retiene el mensaje hasta ese momento. Las contraseñas se verifican con scrypt y una sal por carta. El texto se guarda sin cifrado de extremo a extremo y permanece en la base hasta que se elimine. Esta versión no incluye cuentas ni gestión de cartas.
+Cada enlace contiene un identificador aleatorio. Sin contraseña puede leerlo cualquier persona que lo tenga. Si eliges una fecha, el servidor retiene el mensaje hasta ese momento. Las contraseñas se verifican con scrypt y una sal por carta. El texto se guarda sin cifrado de extremo a extremo y se elimina automáticamente en producción. La vigencia es de 168 horas desde la creación o la apertura programada. La limpieza se ejecuta cada cinco minutos con [Supabase Cron](supabase/migrations/002_vigencia.sql). Esta versión no incluye cuentas ni gestión de cartas.
 
 ## Diseño
 

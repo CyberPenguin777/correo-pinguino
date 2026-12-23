@@ -74,12 +74,19 @@ test("Validación, contraseña y entrega programada", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.locator("#open").click();
   await expect(page.locator("article")).toBeVisible();
+  const downloading = page.waitForEvent("download");
+  await page.getByText("Descargar PNG").click();
+  expect((await downloading).suggestedFilename()).toBe("carta-de-navidad.png");
+  const apertura = new Date(Date.now() + 3600000).toISOString();
   const future = await (
     await save({
       ...input,
-      apertura: new Date(Date.now() + 3600000).toISOString(),
+      apertura,
     })
   ).json();
+  expect(Date.parse(future.expiresAt) - Date.parse(apertura)).toBe(
+    168 * 3600000,
+  );
   const delayed = await page.goto("/c/" + future.id);
   expect(await delayed!.text()).not.toContain(input.mensaje);
   await expect(page.locator("h1")).toContainText("pronto");

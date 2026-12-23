@@ -9,6 +9,7 @@ export default function Editor() {
     [error, setError] = useState(""),
     [link, setLink] = useState(""),
     [copy, setCopy] = useState("");
+  const [expiresAt, setExpiresAt] = useState("");
   const section = useRef<HTMLElement>(null);
   const output = useRef<HTMLInputElement>(null);
   const copyTimer = useRef<number | undefined>(undefined);
@@ -51,6 +52,7 @@ export default function Editor() {
         setError(json.message);
         return;
       }
+      setExpiresAt(json.expiresAt);
       setLink(location.origin + "/c/" + json.id);
       focusSection();
     } catch {
@@ -97,6 +99,16 @@ export default function Editor() {
               readOnly
               onFocus={(e) => e.target.select()}
             />
+            {expiresAt && (
+              <small className="block mt-3">
+                Disponible hasta el{" "}
+                {new Date(expiresAt).toLocaleString("es-MX", {
+                  dateStyle: "long",
+                  timeStyle: "short",
+                })}{" "}
+                (hora local).
+              </small>
+            )}
             <div className="actions">
               <button className="action" onClick={copyLink}>
                 Copiar enlace
@@ -105,7 +117,9 @@ export default function Editor() {
                 Ver carta
               </a>
             </div>
-            <p role="status" className="min-h-[1.5em]">{copy}</p>
+            <p role="status" className="min-h-[1.5em]">
+              {copy}
+            </p>
             <button
               className="secondary"
               onClick={() => {
@@ -202,7 +216,8 @@ export default function Editor() {
               <span aria-hidden>→</span>
             </button>
             <small>
-              Quien tenga el enlace podrá leerla si no añades una contraseña.
+              La carta estará disponible siete días desde la entrega. Quien
+              tenga el enlace podrá leerla si no añades una contraseña.
             </small>
           </form>
           <div className="stage" aria-label="Vista previa">

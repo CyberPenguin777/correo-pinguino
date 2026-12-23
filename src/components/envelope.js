@@ -190,7 +190,7 @@ export function setup(root, enabled) {
           ),
         );
         animate(
-          "#close",
+          ".letter-actions",
           [{ opacity: 0 }, { opacity: 1 }],
           open ? 2100 : 0,
           260,

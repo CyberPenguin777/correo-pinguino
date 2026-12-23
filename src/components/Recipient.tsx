@@ -1,10 +1,20 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Carta } from "@/lib/cartas";
 import { setup } from "./envelope";
 import Snow from "./Snow";
 import Brand from "./Brand";
 export default function Recipient({ letter }: { letter: Carta }) {
+  const [failed, setFailed] = useState(false);
+  async function download() {
+    setFailed(false);
+    try {
+      const { savePng } = await import("./png");
+      await savePng(letter);
+    } catch {
+      setFailed(true);
+    }
+  }
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => setup(root.current!, letter.musica), [letter.musica]);
   return (
@@ -96,9 +106,19 @@ export default function Recipient({ letter }: { letter: Carta }) {
               <span className="signed">{letter.de}</span>
             </p>
           </article>
-          <button id="close" className="hint">
-            Cerrar la carta
-          </button>
+          <div className="letter-actions">
+            <button onClick={download} className="hint">
+              Descargar PNG
+            </button>
+            <button id="close" className="hint">
+              Cerrar la carta
+            </button>
+          </div>
+          {failed && (
+            <p role="alert">
+              No pudimos generar la imagen. Vuelve a intentarlo.
+            </p>
+          )}
         </div>
       </main>
     </div>
