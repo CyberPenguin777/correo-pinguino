@@ -13,6 +13,8 @@ export default function Editor() {
     [link, setLink] = useState(""),
     [copy, setCopy] = useState("");
   const [expiresAt, setExpiresAt] = useState("");
+  const sending = useRef(false);
+  const attempt = useRef({ body: "", key: "" });
   const section = useRef<HTMLElement>(null);
   const output = useRef<HTMLInputElement>(null);
   const copyTimer = useRef<number | undefined>(undefined);
@@ -26,35 +28,45 @@ export default function Editor() {
   }
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy) return;
+    if (busy || sending.current) return;
     const data = new FormData(e.currentTarget);
     if (!para.trim() || !de.trim() || !mensaje.trim()) {
       setError("Completa los nombres y el mensaje.");
       return;
     }
+    sending.current = true;
     setBusy(true);
     setError("");
     try {
+      const body = JSON.stringify({
+        para,
+        de,
+        mensaje,
+        tema,
+        website: data.get("website") || "",
+        musica: data.has("musica"),
+        apertura: data.get("fecha")
+          ? new Date(String(data.get("fecha"))).toISOString()
+          : null,
+        clave: data.get("clave") || null,
+      });
+      if (attempt.current.body !== body)
+        attempt.current = { body, key: crypto.randomUUID() };
       const res = await fetch("/api/cartas", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          para,
-          de,
-          mensaje,
-          tema,
-          musica: data.has("musica"),
-          apertura: data.get("fecha")
-            ? new Date(String(data.get("fecha"))).toISOString()
-            : null,
-          clave: data.get("clave") || null,
-        }),
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": attempt.current.key,
+        },
+        body,
+        signal: AbortSignal.timeout(25000),
       });
       const json = await res.json();
       if (!res.ok) {
         setError(json.message);
         return;
       }
+      attempt.current = { body: "", key: "" };
       setExpiresAt(json.expiresAt);
       setLink(location.origin + "/c/" + json.id);
       focusSection();
@@ -63,6 +75,7 @@ export default function Editor() {
         "No pudimos guardar la carta. Comprueba tu conexión e inténtalo de nuevo.",
       );
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   }
@@ -153,6 +166,18 @@ export default function Editor() {
           >
             <div className="fields">
               <h2>Tu carta</h2>
+              <input
+                name="website"
+                tabIndex={-1}
+                aria-hidden="true"
+                autoComplete="off"
+                style={{
+                  position: "absolute",
+                  left: "-10000px",
+                  width: 1,
+                  height: 1,
+                }}
+              />
               <label htmlFor="tema">Tema</label>
               <select
                 id="tema"

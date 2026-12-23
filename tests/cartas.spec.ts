@@ -60,7 +60,14 @@ test("Validación, contraseña y entrega programada", async ({
     clave: "ochoLetras",
     apertura: null,
   };
-  const save = async (data: object) => request.post("/api/cartas", { data });
+  const save = async (data: object) =>
+    request.post("/api/cartas", {
+      data,
+      headers: {
+        Origin: "http://127.0.0.1:3100",
+        "Idempotency-Key": crypto.randomUUID(),
+      },
+    });
   expect((await save({ ...input, mensaje: " " })).status()).toBe(400);
   const { id } = await (await save(input)).json();
   const res = await page.goto("/c/" + id);

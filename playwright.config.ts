@@ -6,11 +6,14 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:3100",
     channel: "chrome",
-    launchOptions: { args: ["--enable-unsafe-swiftshader"] },
+    launchOptions: {
+      args: ["--enable-unsafe-swiftshader", "--disable-gpu-compositing"],
+    },
   },
   webServer: {
     command: "npm run dev -- --hostname 127.0.0.1 --port 3100",
     url: "http://127.0.0.1:3100",
-    reuseExistingServer: true,
+    reuseExistingServer: false,
+    env: { SUPABASE_URL: "", SUPABASE_SECRET_KEY: "" },
   },
 });

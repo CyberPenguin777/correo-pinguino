@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Recipient from "@/components/Recipient";
 import type { Carta } from "@/lib/cartas";
-import { unlock } from "./actions";
+
 export default function Unlock({ id }: { id: string }) {
   const [letter, setLetter] = useState<Carta>();
   const [error, setError] = useState("");
@@ -15,9 +15,14 @@ export default function Unlock({ id }: { id: string }) {
         const pwd = String(new FormData(e.currentTarget).get("clave"));
         setPending(true);
         try {
-          const result = await unlock(id, pwd);
-          if (result) setLetter(result);
-          else setError("Revisa la contraseña.");
+          const response = await fetch("/api/abrir", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id, password: pwd }),
+          });
+          const result = await response.json();
+          if (response.ok) setLetter(result);
+          else setError(result.message);
         } catch {
           setError("No pudimos abrir la carta. Inténtalo más tarde.");
         } finally {
