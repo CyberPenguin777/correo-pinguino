@@ -1,4 +1,5 @@
 "use client";
+import LetterBody from "./LetterBody";
 import { useEffect, useRef, useState } from "react";
 import type { Carta } from "@/lib/cartas";
 import { setup } from "./envelope";
@@ -90,21 +91,7 @@ export default function Recipient({ letter }: { letter: Carta }) {
         </div>
         <div id="opened" hidden>
           <article>
-            <img className="stamp" src="/img/navidad.webp" alt="" />
-            <h2>Para {letter.para},</h2>
-            <p className="whitespace-pre-wrap">{letter.mensaje}</p>
-            <picture>
-              <source
-                media="(prefers-reduced-motion: reduce)"
-                srcSet="/img/trineo.png"
-              />
-              <img className="sleigh" alt="" src="/img/trineo.gif" />
-            </picture>
-            <p>
-              Con cariño,
-              <br />
-              <span className="signed">{letter.de}</span>
-            </p>
+            <LetterBody letter={letter} />
           </article>
           <div className="letter-actions">
             <button onClick={download} className="hint">

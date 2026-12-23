@@ -1,7 +1,10 @@
 "use client";
+import LetterBody from "./LetterBody";
+import type { Carta } from "@/lib/cartas";
 import { useEffect, useState, useRef } from "react";
 import { motion } from "motion/react";
 export default function Editor() {
+  const [tema, setTema] = useState<Carta["tema"]>("navidad");
   const [para, setPara] = useState(""),
     [de, setDe] = useState(""),
     [mensaje, setMensaje] = useState("");
@@ -39,7 +42,7 @@ export default function Editor() {
           para,
           de,
           mensaje,
-          tema: "navidad",
+          tema,
           musica: data.has("musica"),
           apertura: data.get("fecha")
             ? new Date(String(data.get("fecha"))).toISOString()
@@ -151,7 +154,11 @@ export default function Editor() {
             <h2>Tu carta</h2>
             <label>
               Tema
-              <select name="tema">
+              <select
+                name="tema"
+                value={tema}
+                onChange={(e) => setTema(e.target.value as Carta["tema"])}
+              >
                 <option value="navidad">Navidad</option>
               </select>
             </label>
@@ -178,16 +185,29 @@ export default function Editor() {
               </label>
             </div>
             <label>
-              Mensaje
+              <span className="flex justify-between items-baseline">
+                Mensaje{" "}
+                <span
+                  aria-hidden="true"
+                  className="text-sm tabular-nums font-medium"
+                >
+                  {mensaje.length} / 3 000
+                </span>
+              </span>
               <textarea
                 required
                 rows={5}
                 maxLength={3000}
+                aria-description="Máximo de 3 000 caracteres"
                 placeholder="¿Qué quieres contarle?"
                 value={mensaje}
                 onChange={(e) => setMensaje(e.target.value)}
               />
             </label>
+            <small className="privacy">
+              Sin contraseña, cualquiera con el enlace podrá leer la carta.
+              Puedes añadir una en las opciones de entrega.
+            </small>
             <details>
               <summary>Opciones de entrega</summary>
               <label>
@@ -216,25 +236,26 @@ export default function Editor() {
               <span aria-hidden>→</span>
             </button>
             <small>
-              La carta estará disponible siete días desde la entrega. Quien
-              tenga el enlace podrá leerla si no añades una contraseña.
+              La carta estará disponible siete días desde la entrega.
             </small>
           </form>
           <div className="stage" aria-label="Vista previa">
-            <motion.article
-              className="paper"
+            <motion.div
+              className="paper-scroll"
               initial={false}
               animate={{ rotate: -3 }}
             >
-              <img src="/img/navidad.webp" alt="" />
-              <h3>Para {para.trim() || "ti"},</h3>
-              <p>{mensaje || "Aquí aparecerá tu mensaje."}</p>
-              <p>
-                Con cariño,
-                <br />
-                {de.trim() || "Tu nombre"}
-              </p>
-            </motion.article>
+              <article className="paper">
+                <LetterBody
+                  letter={{
+                    tema,
+                    para: para.trim() || "ti",
+                    de: de.trim() || "Tu nombre",
+                    mensaje: mensaje || "Aquí aparecerá tu mensaje.",
+                  }}
+                />{" "}
+              </article>
+            </motion.div>
           </div>
         </>
       )}
