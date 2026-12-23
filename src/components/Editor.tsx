@@ -151,76 +151,99 @@ export default function Editor() {
             }}
             onSubmit={submit}
           >
-            <h2>Tu carta</h2>
-            <label>
-              Tema
+            <div className="fields">
+              <h2>Tu carta</h2>
+              <label htmlFor="tema">Tema</label>
               <select
+                id="tema"
                 name="tema"
                 value={tema}
                 onChange={(e) => setTema(e.target.value as Carta["tema"])}
               >
                 <option value="navidad">Navidad</option>
               </select>
-            </label>
-            <div className="names">
-              <label>
-                Para
-                <input
-                  required
-                  maxLength={60}
-                  placeholder="Destinatario"
-                  value={para}
-                  onChange={(e) => setPara(e.target.value)}
-                />
-              </label>
-              <label>
-                De
-                <input
-                  required
-                  maxLength={60}
-                  placeholder="Tu nombre"
-                  value={de}
-                  onChange={(e) => setDe(e.target.value)}
-                />
-              </label>
-            </div>
-            <label>
-              <span className="flex justify-between items-baseline">
-                Mensaje{" "}
-                <span
-                  aria-hidden="true"
-                  className="text-sm tabular-nums font-medium"
-                >
-                  {mensaje.length} / 3 000
+
+              <div className="names">
+                <div>
+                  <label htmlFor="para">Para</label>
+                  <input
+                    id="para"
+                    required
+                    maxLength={60}
+                    placeholder="Destinatario"
+                    value={para}
+                    onChange={(e) => setPara(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="de">De</label>
+                  <input
+                    id="de"
+                    required
+                    maxLength={60}
+                    placeholder="Tu nombre"
+                    value={de}
+                    onChange={(e) => setDe(e.target.value)}
+                  />
+                </div>
+              </div>
+              <div>
+                <span className="flex justify-between items-baseline">
+                  <label htmlFor="mensaje">Mensaje</label>
+                  <span
+                    aria-hidden="true"
+                    className="text-sm tabular-nums font-medium"
+                  >
+                    {mensaje.length} / 3 000
+                  </span>
                 </span>
-              </span>
-              <textarea
-                required
-                rows={5}
-                maxLength={3000}
-                aria-description="Máximo de 3 000 caracteres"
-                placeholder="¿Qué quieres contarle?"
-                value={mensaje}
-                onChange={(e) => setMensaje(e.target.value)}
-              />
-            </label>
-            <small className="privacy">
-              Sin contraseña, cualquiera con el enlace podrá leer la carta.
-              Puedes añadir una en las opciones de entrega.
-            </small>
-            <details>
-              <summary>Opciones de entrega</summary>
-              <label>
-                <input type="checkbox" name="musica" defaultChecked /> Música al
-                abrir la carta
-              </label>
-              <label>
-                Fecha de apertura (hora local)
-                <input type="datetime-local" name="fecha" />
-              </label>
-              <label>
-                Contraseña opcional
+                <textarea
+                  id="mensaje"
+                  required
+                  rows={5}
+                  maxLength={3000}
+                  aria-description="Máximo de 3 000 caracteres"
+                  placeholder="¿Qué quieres contarle?"
+                  value={mensaje}
+                  onChange={(e) => setMensaje(e.target.value)}
+                />
+              </div>
+            </div>{" "}
+            <div className="stage" aria-label="Vista previa">
+              <motion.div
+                className="paper-scroll"
+                initial={false}
+                animate={{ rotate: -3 }}
+              >
+                <article className="paper">
+                  <LetterBody
+                    letter={{
+                      tema,
+                      para: para.trim() || "ti",
+                      de: de.trim() || "Tu nombre",
+                      mensaje: mensaje || "Aquí aparecerá tu mensaje.",
+                    }}
+                  />{" "}
+                </article>
+              </motion.div>
+            </div>
+            <div className="delivery">
+              <small className="privacy">
+                Sin contraseña, cualquiera con el enlace podrá leer la carta.
+                Puedes añadir una en las opciones de entrega.
+              </small>
+              <details>
+                <summary>Opciones de entrega</summary>
+                <label>
+                  <input type="checkbox" name="musica" defaultChecked /> Música
+                  al abrir la carta
+                </label>
+                <label htmlFor="fecha">Fecha de apertura (hora local)</label>
+                <input id="fecha" type="datetime-local" name="fecha" />
+
+                <label htmlFor="clave">Contraseña opcional</label>
                 <input
+                  id="clave"
                   name="clave"
                   type="password"
                   minLength={8}
@@ -228,35 +251,17 @@ export default function Editor() {
                   autoComplete="new-password"
                   placeholder="Al menos 8 caracteres"
                 />
-              </label>
-            </details>
-            <p role="alert">{error}</p>
-            <button disabled={busy} className="action">
-              {busy ? "Guardando…" : "Generar enlace"}{" "}
-              <span aria-hidden>→</span>
-            </button>
-            <small>
-              La carta estará disponible siete días desde la entrega.
-            </small>
+              </details>
+              <p role="alert">{error}</p>
+              <button disabled={busy} className="action">
+                {busy ? "Guardando…" : "Generar enlace"}{" "}
+                <span aria-hidden>→</span>
+              </button>
+              <small>
+                La carta estará disponible siete días desde la entrega.
+              </small>
+            </div>
           </form>
-          <div className="stage" aria-label="Vista previa">
-            <motion.div
-              className="paper-scroll"
-              initial={false}
-              animate={{ rotate: -3 }}
-            >
-              <article className="paper">
-                <LetterBody
-                  letter={{
-                    tema,
-                    para: para.trim() || "ti",
-                    de: de.trim() || "Tu nombre",
-                    mensaje: mensaje || "Aquí aparecerá tu mensaje.",
-                  }}
-                />{" "}
-              </article>
-            </motion.div>
-          </div>
         </>
       )}
     </section>
