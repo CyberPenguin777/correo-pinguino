@@ -11,7 +11,7 @@ export default function Penguin() {
       dispose?.();
       if (stopped || reduce.matches) return;
       try {
-        const { mount } = await import("./swim");
+        const { mount } = await import("./dance");
         if (stopped || reduce.matches) return;
         dispose = mount(host);
       } catch {

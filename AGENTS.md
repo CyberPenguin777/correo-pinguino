@@ -18,4 +18,4 @@ La primera versión ofrece únicamente Navidad. Separa los datos de la carta de 
 
 ## Diseño
 
-Consulta [la guía visual](docs/diseno.md). El pingüino lleva gorro de fiesta en portada, nada sin accesorios y usa gorro navideño en la estampilla. Mantén una sola acción destacada por paso y separa los colores del sitio de los adornos de cada temporada.
+Consulta [la guía visual](docs/diseno.md). El pingüino baila de pie con gorro de fiesta en portada y usa gorro navideño en la estampilla. Mantén una sola acción destacada por paso y separa los colores del sitio de los adornos de cada temporada.

@@ -1,7 +1,7 @@
 import * as T from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-import poses from "../../assets/nado.json";
+
 export function mount(host: HTMLElement) {
   const r = new T.WebGLRenderer({ alpha: true, antialias: true });
   const scene = new T.Scene(),
@@ -22,14 +22,25 @@ export function mount(host: HTMLElement) {
         [n.material].flat().forEach((m) => m.dispose());
       }
     });
-  let update = () => {};
-  const scroll = () => {
-    if (!frame)
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        update();
-      });
-  };
+  let observer: IntersectionObserver | undefined;
+  let visible = false;
+  let last = 0;
+  let elapsed = 0;
+  let dance: (time: number) => void;
+  function tick(now: number) {
+    if (now - last >= 32) {
+      if (last) elapsed += Math.min(now - last, 75) / 1000;
+      last = now;
+      dance(elapsed);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    if (visible && !document.hidden && !disposed)
+      frame = requestAnimationFrame(tick);
+  }
   new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(
     "/assets/models/optimized/pinguino-navidad.glb",
     ({ scene: model }) => {
@@ -63,47 +74,51 @@ export function mount(host: HTMLElement) {
           0xfff6df,
           0.045 + i * 0.085,
         );
-      const joints = Object.entries(poses).map(([name, pose]) => {
-        const node = model.getObjectByName(name)!;
-        return {
-          node,
-          base: node.quaternion.clone(),
-          goal: new T.Quaternion().fromArray(pose.rotation),
-        };
-      });
-      const root = model.getObjectByName("PenguinRoot")!,
-        start = root.position.clone(),
-        end = new T.Vector3().fromArray(poses.PenguinRoot.translation);
+      const root = model.getObjectByName("PenguinRoot")!;
+      const left = model.getObjectByName("LeftFlipper")!;
+      const right = model.getObjectByName("RightFlipper")!;
+      const feet = [
+        model.getObjectByName("LeftFoot")!,
+        model.getObjectByName("RightFoot")!,
+      ];
+      const joints = [root, head, left, right, ...feet];
+      const rest = joints.map((node) => node.quaternion.clone());
+      const base = root.position.clone();
       let size = 0;
-      update = () => {
-        const h = host.parentElement!.getBoundingClientRect();
-        if (h.bottom <= 0 || h.top >= innerHeight) return;
-        const t = T.MathUtils.smoothstep(-h.top / h.height, 0.01, 0.5);
+      dance = (time) => {
         if (size !== host.clientWidth) {
           size = host.clientWidth;
           const px = Math.min(1200, size * devicePixelRatio);
           r.setSize(px, px, false);
         }
-        for (const j of joints)
-          j.node.quaternion.slerpQuaternions(j.base, j.goal, t);
-        root.position.lerpVectors(start, end, t);
-        hat.visible = t < 0.15;
-        hat.scale.setScalar(Math.max(0, 1 - t / 0.15));
-        host.style.transform =
-          "translate(" +
-          -t * 24 +
-          "%," +
-          t * 20 +
-          "%) scale(" +
-          (1 - 0.32 * t) +
-          ")";
+        const phase = time * Math.PI * 1.6;
+        const sway = Math.sin(phase);
+        const beat = Math.sin(phase * 2);
+        joints.forEach((node, i) => node.quaternion.copy(rest[i]));
+        // El peso cambia de una pata a otra mientras la cabeza sigue el ritmo.
+        root.position.copy(base);
+        root.position.x += 0.028 * sway;
+        root.position.y += 0.01 * sway * sway;
+        root.rotateZ(-0.083 * sway);
+        head.rotateZ(0.058 * Math.sin(phase - 0.6));
+        head.rotateY(0.14 * Math.sin(phase - 0.3));
+        head.rotateX(0.055 * beat);
+        left.rotateZ(-0.36 - 0.32 * sway);
+        right.rotateZ(0.36 - 0.32 * sway);
+        feet.forEach((foot, i) => {
+          foot.rotateZ(0.083 * sway);
+          foot.rotateX(-0.15 * Math.max(0, i ? -sway : sway));
+        });
         r.render(scene, c);
         host.classList.add("rendered");
       };
       host.appendChild(r.domElement);
-      window.addEventListener("scroll", scroll, { passive: true });
-      window.addEventListener("resize", scroll);
-      update();
+      observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio > 0;
+        sync();
+      });
+      observer.observe(host);
+      document.addEventListener("visibilitychange", sync);
     },
     undefined,
     () => r.dispose(),
@@ -111,10 +126,10 @@ export function mount(host: HTMLElement) {
   return () => {
     disposed = true;
     cancelAnimationFrame(frame);
-    window.removeEventListener("scroll", scroll);
-    window.removeEventListener("resize", scroll);
+    observer?.disconnect();
+    document.removeEventListener("visibilitychange", sync);
     host.classList.remove("rendered");
-    host.style.transform = "";
+
     r.domElement.remove();
     release(scene);
     r.dispose();

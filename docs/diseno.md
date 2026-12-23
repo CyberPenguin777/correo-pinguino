@@ -18,7 +18,7 @@ En la portada destaca «Escribir una carta». En el editor destaca «Generar enl
 
 ## Movimiento
 
-El pingüino se sumerge al avanzar hacia el editor. Permite llegar directamente al formulario sin completar la animación. Detén el renderizado fuera de pantalla y respeta la preferencia de movimiento reducido. Si se usa una captura como alternativa, carga solo la imagen cuando el visor no sea necesario.
+El pingüino baila de pie mientras está visible en la portada. Conserva el gorro de fiesta. Permite llegar directamente al formulario sin completar la animación. Detén el renderizado fuera de pantalla y respeta la preferencia de movimiento reducido. Si se usa una captura como alternativa, carga solo la imagen cuando el visor no sea necesario.
 
 La copia web requiere MeshoptDecoder. Para regenerarla desde la raíz con gltfpack instalado:
 
@@ -28,7 +28,7 @@ gltfpack -i assets/pinguino-navidad.glb -o public/assets/models/optimized/pingui
 
 ## Aplicación en el mockup
 
-Usar Nunito y fondos planos. Mantener el mismo color en todo el título. El paisaje costero combina hielo y mar sin pinos. El pingüino lleva gorro de fiesta en la portada y nada sin accesorios. Reservar el gorro navideño para la estampilla de la postal. La postal usa esquinas continuas. El selector de tema ofrece únicamente Navidad por ahora.
+Usar Nunito y fondos planos. Mantener el mismo color en todo el título. El paisaje costero combina hielo y mar sin pinos. El pingüino lleva gorro de fiesta en la portada y baila sin tumbarse. Reservar el gorro navideño para la estampilla de la postal. La postal usa esquinas continuas. El selector de tema ofrece únicamente Navidad por ahora.
 
 ## Recepción
 
